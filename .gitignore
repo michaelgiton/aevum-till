@@ -4,6 +4,7 @@ dist/
 cache/
 broadcast/
 .env
+*.tsbuildinfo
 .DS_Store
 research/
 *.log

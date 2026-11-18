@@ -1,66 +1,55 @@
-## Foundry
+# Contracts — PayHub
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+One contract, `src/PayHub.sol`, powers all of OpenTill on QDay Aevum testnet
+(chain ID 44005). It moves the already-deployed test stablecoin
+**tUSD8** (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimals) — it never
+deploys its own token.
 
-Foundry consists of:
+## What it does
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+| Feature | Functions | Money flow |
+|---|---|---|
+| Payment links | `createLink`, `cancelLink`, `payLink` | Payer → merchant directly; the contract never holds merchant funds. Amount `0` means "any amount"; expiry `0` means none; max uses `0` means unlimited. |
+| Memo payments | `pay` | Payer → recipient directly, with a receipt event carrying the memo. |
+| Bill splits | `createSplit`, `payShare`, `settleSplit`, `cancelSplit`, `refundShare` | Shares are held only until the split is fully funded, then settle to the payee. If the deadline passes unfunded (or the organizer cancels), each payer can refund their own share. |
 
-## Documentation
+Reads: `getLink`, `getSplit`, `getSplitParticipants`, `getShare`, plus paginated
+`merchantLinks` and `participantSplits` indexes and `linkCount` / `splitCount`.
 
-https://book.getfoundry.sh/
+Every state change emits an event (`LinkCreated`, `LinkPaid`, `PaymentSent`,
+`SplitCreated`, `SharePaid`, `SplitSettled`, `SplitCancelled`, `ShareRefunded`,
+…), so receipts and activity are readable straight from the chain.
 
-## Usage
+## Safety properties
 
-### Build
+- `ReentrancyGuard` on all payable functions; `SafeERC20` for token moves.
+- No owner, no pause, no fees, no upgradeability, no backdoors.
+- Memos capped at 280 bytes; splits capped at 50 participants.
+- Custom errors throughout; amounts are exact (fixed-amount links reject
+  over/underpayment).
 
-```shell
-$ forge build
+## Build, test, deploy
+
+Requires [Foundry](https://book.getfoundry.sh/) (`forge`, `cast`, `anvil`).
+
+```sh
+forge build
+forge test                                   # 32 unit tests + fuzz + reentrancy guard test
+AEVUM_FORK_TEST=true forge test --match-contract PayHubForkTest   # 3 fork tests, real tUSD8, read-only
 ```
 
-### Test
+Deploy (deployer key supplied at deploy time, never committed):
 
-```shell
-$ forge test
+```sh
+forge script script/Deploy.s.sol --rpc-url https://rpc-test.qday.info \
+  --broadcast --private-key "$PRIVATE_KEY"
 ```
 
-### Format
+Dry-run the deployment against live state first (no broadcast, no key):
 
-```shell
-$ forge fmt
+```sh
+forge script script/Deploy.s.sol --rpc-url https://rpc-test.qday.info
 ```
 
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+See the [root README](../README.md) for the full story, the local anvil demo,
+and the AI-tools disclosure.
