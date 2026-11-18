@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+cache/
+broadcast/
+.env
+.DS_Store
+research/
+*.log
