@@ -188,7 +188,7 @@ function Header({ route }: { route: Route }) {
     <header className="site-header">
       <a href="#/" className="brand" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
         <span className="brand-mark">◈</span>
-        <span className="brand-name">OpenTill</span>
+        <span className="brand-name">Aevum Till</span>
         <span className="brand-net">Aevum testnet</span>
       </a>
       <nav className="site-nav">
@@ -242,7 +242,7 @@ function Shell({ children }: { children: ReactNode }) {
       {wallet.address && !wallet.onAevum && (
         <div className="notice notice-warn page-banner">
           Your wallet is on chain {wallet.chainId || 'unknown'} — switch to QDay Aevum (44005) to
-          use OpenTill.{' '}
+          use Aevum Till.{' '}
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => void ensureAevumNetwork().then(() => wallet.refresh())}>
             Switch network
           </button>
@@ -252,7 +252,7 @@ function Shell({ children }: { children: ReactNode }) {
       <main className="main">{children}</main>
       <footer className="site-footer">
         <span>
-          OpenTill runs on QDay Aevum testnet with test tokens only — nothing here has real value.
+          Aevum Till runs on QDay Aevum testnet with test tokens only — nothing here has real value.
         </span>
         <span className="footer-links">
           <a href={FAUCET_URL} target="_blank" rel="noreferrer">Faucet</a>

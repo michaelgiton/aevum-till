@@ -9,7 +9,7 @@ export function HomeView() {
       <section className="hero">
         <h1>Take stablecoin payments anywhere.</h1>
         <p className="hero-sub">
-          OpenTill turns tUSD8 on QDay Aevum into payment links, QR checkout, P2P sends,
+          Aevum Till turns tUSD8 on QDay Aevum into payment links, QR checkout, P2P sends,
           bill splits, and tips — one contract, instant settlement, receipts anyone can
           verify on-chain.
         </p>

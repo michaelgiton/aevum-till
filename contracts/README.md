@@ -1,6 +1,6 @@
 # Contracts — PayHub
 
-One contract, `src/PayHub.sol`, powers all of OpenTill on QDay Aevum testnet
+One contract, `src/PayHub.sol`, powers all of Aevum Till on QDay Aevum testnet
 (chain ID 44005). It moves the already-deployed test stablecoin
 **tUSD8** (`0x456569838f1d43009A91ebA4263147Afd7233483`, 6 decimals) — it never
 deploys its own token.

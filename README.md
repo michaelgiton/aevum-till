@@ -1,6 +1,6 @@
-# OpenTill — take stablecoin payments anywhere
+# Aevum Till — take stablecoin payments anywhere
 
-OpenTill is a hybrid **merchant + everyday payments** app on the
+Aevum Till is a hybrid **merchant + everyday payments** app on the
 **QDay Aevum testnet**, built for **Aevum Builder Challenge #1**. One contract,
 one app: merchants get payment links with QR checkout, and everyone gets P2P
 sends, bill splits, and tips — all in the test stablecoin **tUSD8**, with

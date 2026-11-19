@@ -1,6 +1,6 @@
 # Design note — Aevum Builder Challenge #1 entry (hybrid merchant + everyday payments)
 
-Working product name: **OpenTill** (provisional — see README; final name is Lloyd's call).
+Working product name: **Aevum Till** (provisional — see README; final name is Lloyd's call).
 Track: submitted under the merchant-payments track; everyday features built into the same app.
 Date: 2026-11-18. Build window: Nov 16 – Dec 11, 2026.
 
@@ -140,7 +140,7 @@ the GitHub/DoraHacks steps await Lloyd's decisions.
 
 ## 8. Open questions for the parent (not blocking the build)
 
-1. Final product name (proposals in the report; "OpenTill" is provisional).
+1. Final product name (proposals in the report; "Aevum Till" is provisional).
 2. Deployer key decision (who holds the testnet deployer key).
 3. GitHub account/org for the public repo; hosting for the static demo.
 4. DoraHacks track name at submission (see §1).

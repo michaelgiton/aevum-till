@@ -93,7 +93,7 @@ export function ActivityView() {
       {!loading && !loadError && entries.length === 0 && (
         <EmptyState
           title="No activity yet"
-          body="Payments you send or receive through OpenTill will appear here, with their memos and receipts."
+          body="Payments you send or receive through Aevum Till will appear here, with their memos and receipts."
         />
       )}
 

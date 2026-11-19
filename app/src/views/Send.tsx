@@ -67,7 +67,7 @@ export function SendView() {
         <h1>Send tUSD8</h1>
         <p className="page-sub">
           Send stablecoin to any address with a memo. The memo is stored in an on-chain
-          receipt event — a plain token transfer carries no memo, so OpenTill routes sends
+          receipt event — a plain token transfer carries no memo, so Aevum Till routes sends
           through the hub to keep the story attached.
         </p>
       </div>

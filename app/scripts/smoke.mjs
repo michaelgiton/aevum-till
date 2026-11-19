@@ -1,5 +1,5 @@
 /**
- * End-to-end smoke test for OpenTill against a local anvil chain.
+ * End-to-end smoke test for Aevum Till against a local anvil chain.
  *
  * Uses the SAME PayHub ABI the frontend ships (src/abi/PayHub.json) and the
  * same viem call shapes the UI uses, so a pass here means the frontend's
