@@ -70,7 +70,7 @@ instant settlement and verifiable on-chain receipts.
 | Explorer | `https://explorer-test.qday.info` |
 | Faucet | `https://faucet.qday.info/en` (tQDAY for gas) |
 | Stablecoin | tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
-| PayHub contract | _(filled in after deployment)_ |
+| PayHub contract | `0xB1FDa2756c5A3B61DC9768b696cb631EC3e0632d` |
 
 ## Repository layout
 
