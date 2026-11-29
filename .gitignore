@@ -8,3 +8,14 @@ broadcast/
 .DS_Store
 research/
 *.log
+*.env*
+!.env.example
+credentials*
+*secret*
+*.pem
+*.key
+*.keystore
+venv/
+__pycache__/
+*.pyc
+*.mp4

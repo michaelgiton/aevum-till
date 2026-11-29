@@ -1,0 +1,6 @@
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg1.mp4'
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg2.mp4'
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg3.mp4'
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg4.mp4'
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg5.mp4'
+file '/home/hatch/workspace/aevum-builder-challenge/demo/seg6.mp4'
