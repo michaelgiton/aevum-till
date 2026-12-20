@@ -8,6 +8,8 @@ instant settlement and verifiable on-chain receipts.
 
 > Testnet only. Every token here is a test token with no real value.
 
+Public proof, including explorer source verification and a fresh wallet payment run from December 14, 2026, is recorded in [PROOF.md](PROOF.md).
+
 ## Features
 
 **Merchant side**
